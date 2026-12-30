@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>XNX — João</title>
+<meta name="description" content="Branding para a XNX. Projeto de João.">
+<meta property="og:title" content="XNX — João">
+<meta property="og:image" content="/img/xnx-capa.jpg">
+<meta name="theme-color" content="#0D110E">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<header class="wrap p-top">
+  <a class="logo" href="/">[J]</a>
+  <a class="back" href="/#trabalhos">← Todos os trabalhos</a>
+</header>
+
+<main>
+  <section class="wrap p-title">
+    <span class="lbl">Branding para</span>
+    <h1 class="disp">XN<em>X</em></h1>
+    <div class="rule"></div>
+  </section>
+
+  <div class="gallery">
+    <img src="/img/xnx-capa.jpg" alt="Contêineres de carga com a identidade visual da XNX" width="1920" height="1080">
+    <video id="xnx-video" src="/video/xnx-grid.mp4" poster="/img/xnx-grid-poster.jpg" autoplay muted loop playsinline preload="auto" aria-label="Animação da construção do logo da XNX sobre fundo branco"></video>
+    <img src="/img/xnx-02.jpg" alt="Palavras da marca: velocidade, agilidade, logística" width="1920" height="1080" loading="lazy">
+    <img src="/img/xnx-04.jpg" alt="Caminhão laranja com o logo azul da XNX na carreta" width="1920" height="1080" loading="lazy">
+    <img src="/img/xnx-05.jpg" alt="Paleta de cores da XNX: azul, laranja, azul-marinho e branco" width="1920" height="1080" loading="lazy">
+    <img src="/img/xnx-06.jpg" alt="Outdoor azul com o logo da XNX e a frase O destino é crescer" width="1920" height="1080" loading="lazy">
+  </div>
+</main>
+
+<footer class="contact" id="contato">
+  <div class="wrap">
+    <h2 class="disp">Vamos <em>c</em>onversar<em>?</em></h2>
+    <div class="channels">
+      <a href="mailto:joaocogo2@gmail.com"><span class="lbl">E-mail</span><span class="v">joaocogo2@gmail.com <b>→</b></span></a>
+      <a href="https://instagram.com/joaocogo" target="_blank" rel="noopener"><span class="lbl">Instagram</span><span class="v">@joaocogo <b>→</b></span></a>
+      <a href="#contato"><span class="lbl">WhatsApp</span><span class="v">Em breve <b>→</b></span></a>
+    </div>
+    <div class="foot">
+      <a class="line-link" href="/#trabalhos">Ver todos os trabalhos</a>
+      <span>© 2026 João</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  (function () {
+    var v = document.getElementById('xnx-video');
+    var mq = window.matchMedia('(prefers-reduced-motion: reduce)');
+    function sync() {
+      if (mq.matches) { v.pause(); }
+      else { var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+    }
+    if (mq.addEventListener) mq.addEventListener('change', sync); else if (mq.addListener) mq.addListener(sync);
+    sync();
+  })();
+</script>
+</body>
+</html>

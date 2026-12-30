@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shopping Vila Velha 10 anos — João</title>
+<meta name="description" content="Campanha de 10 anos do Shopping Vila Velha. Projeto de João.">
+<meta property="og:title" content="Shopping Vila Velha 10 anos — João">
+<meta property="og:image" content="/img/svv-capa.jpg">
+<meta name="theme-color" content="#0D110E">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<header class="wrap p-top">
+  <a class="logo" href="/">[J]</a>
+  <a class="back" href="/#trabalhos">← Todos os trabalhos</a>
+</header>
+
+<main>
+  <section class="wrap p-title">
+    <span class="lbl">Campanha de 10 anos para</span>
+    <h1 class="disp">Shopping <em>V</em>ila Velha</h1>
+    <div class="rule"></div>
+  </section>
+
+  <div class="gallery">
+    <video id="xnx-video" class="film" src="/video/svv-10anos.mp4" poster="/img/svv-poster.jpg" autoplay muted loop playsinline controls preload="metadata" aria-label="Filme da campanha de 10 anos do Shopping Vila Velha"></video>
+    <div class="story">
+      <img src="/img/svv-story.jpg" alt="Story da campanha: família, menina tomando sorvete, mulher na academia e amigos brindando, com o texto aqui é o meu lugar" width="1080" height="1920" loading="lazy">
+    </div>
+  </div>
+</main>
+
+<footer class="contact" id="contato">
+  <div class="wrap">
+    <h2 class="disp">Vamos <em>c</em>onversar<em>?</em></h2>
+    <div class="channels">
+      <a href="mailto:joaocogo2@gmail.com"><span class="lbl">E-mail</span><span class="v">joaocogo2@gmail.com <b>→</b></span></a>
+      <a href="https://instagram.com/joaocogo" target="_blank" rel="noopener"><span class="lbl">Instagram</span><span class="v">@joaocogo <b>→</b></span></a>
+      <a href="#contato"><span class="lbl">WhatsApp</span><span class="v">Em breve <b>→</b></span></a>
+    </div>
+    <div class="foot">
+      <a class="line-link" href="/#trabalhos">Ver todos os trabalhos</a>
+      <span>© 2026 João</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  (function () {
+    var v = document.getElementById('xnx-video');
+    var mq = window.matchMedia('(prefers-reduced-motion: reduce)');
+    function sync() {
+      if (mq.matches) { v.pause(); }
+      else { var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+    }
+    if (mq.addEventListener) mq.addEventListener('change', sync); else if (mq.addListener) mq.addListener(sync);
+    sync();
+  })();
+</script>
+</body>
+</html>
