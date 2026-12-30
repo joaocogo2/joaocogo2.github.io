@@ -1,3 +1,3 @@
 # Portfólio — João
 
-Site: https://joaocogo2.github.io
+Os arquivos do site ficam na pasta `docs/`.
