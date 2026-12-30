@@ -53,13 +53,30 @@
 <script>
   (function () {
     var v = document.getElementById('xnx-video');
+    var VOL = 0.2;
     var mq = window.matchMedia('(prefers-reduced-motion: reduce)');
-    function sync() {
-      if (mq.matches) { v.pause(); }
-      else { var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+    var unlocked = false;
+    function unlock() {
+      if (unlocked) return;
+      unlocked = true;
+      v.muted = false; v.volume = VOL;
+      if (!mq.matches) { var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+      ['pointerdown', 'keydown', 'touchstart'].forEach(function (e) { document.removeEventListener(e, unlock); });
     }
-    if (mq.addEventListener) mq.addEventListener('change', sync); else if (mq.addListener) mq.addListener(sync);
-    sync();
+    function start() {
+      if (mq.matches) { v.pause(); return; }
+      v.volume = VOL; v.muted = false;
+      var p = v.play();
+      if (p && p.then) {
+        p.then(function () { unlocked = true; }).catch(function () {
+          v.muted = true;
+          var q = v.play(); if (q && q.catch) q.catch(function () {});
+          ['pointerdown', 'keydown', 'touchstart'].forEach(function (e) { document.addEventListener(e, unlock, { once: true }); });
+        });
+      }
+    }
+    if (mq.addEventListener) mq.addEventListener('change', start); else if (mq.addListener) mq.addListener(start);
+    start();
   })();
 </script>
 </body>
